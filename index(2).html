@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Christmas Greeting Card</title>
+<style>
+:root{--gold:#ffd778;--red:#d9233d;--green:#0b674d}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;font-family:Georgia,serif;color:#fff;background:radial-gradient(circle at 50% 0%,#244d86 0,#0a1c3b 48%,#050d20 100%);overflow-x:hidden}
+.snow{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:5}
+.flake{position:absolute;top:-20px;color:#fff;text-shadow:0 0 8px #fff;animation:fall linear infinite;opacity:.85}
+.card-flake{position:absolute;top:-18px;z-index:0;pointer-events:none;color:#fff;text-shadow:0 0 7px #fff;opacity:.8;animation:cardSnow linear infinite}
+@keyframes cardSnow{to{transform:translateY(560px) translateX(22px);opacity:.12}}
+@keyframes fall{to{transform:translateY(110vh) translateX(35px);opacity:.15}}
+.wrap{width:min(940px,94vw);margin:28px auto 50px;position:relative;z-index:1}
+h1{text-align:center;font-size:clamp(2.2rem,7vw,4.8rem);margin:8px 0 20px;color:#ffe5a0;text-shadow:0 3px 0 #8c3b17,0 0 24px #ffb52e;letter-spacing:1px}
+.subtitle{text-align:center;color:#dceaff;margin:-10px 0 24px;font:15px Arial,sans-serif}
+.card{position:relative;min-height:530px;border:4px solid #d9a94f;border-radius:26px;overflow:hidden;padding:30px 24px 28px;text-align:center;background:linear-gradient(180deg,rgba(9,32,68,.65),rgba(7,24,39,.82)),radial-gradient(ellipse at 50% 100%,#246c58,#0a2538 65%);box-shadow:0 18px 60px #0009,inset 0 0 0 5px #fff2}
+.card:before{content:"";position:absolute;inset:12px;border:1px solid #f4d58b88;border-radius:17px;pointer-events:none}
+.moon{position:absolute;right:8%;top:35px;width:88px;height:88px;border-radius:50%;background:#fff2c5;box-shadow:0 0 35px #fff7b4;opacity:.95}
+.moon:after{content:"";position:absolute;width:85px;height:85px;left:18px;top:-7px;background:#132b50;border-radius:50%}
+.sleigh{position:absolute;right:8%;top:95px;font-size:clamp(1.5rem,4vw,2.6rem);animation:glide 9s ease-in-out infinite alternate}
+@keyframes glide{from{transform:translateX(-25px)}to{transform:translateX(25px)}}
+.tree{position:absolute;bottom:0;font-size:clamp(7rem,20vw,12rem);filter:drop-shadow(0 0 10px #f8d56c);animation:sway 3s ease-in-out infinite alternate;transform-origin:bottom}
+.tree.left{left:-18px}.tree.right{right:-18px;animation-delay:1s}
+@keyframes sway{to{transform:rotate(2deg)}}
+.lights{display:flex;justify-content:center;gap:13px;margin:5px auto 20px;position:relative;z-index:1}
+.bulb{width:12px;height:18px;border-radius:50%;background:#ffdc66;box-shadow:0 0 15px 5px #ffdc66;animation:blink 1.3s infinite alternate}
+.bulb:nth-child(2n){background:#ff647c;box-shadow:0 0 15px 5px #ff647c;animation-delay:.5s}
+.bulb:nth-child(3n){background:#8af0c5;box-shadow:0 0 15px 5px #8af0c5;animation-delay:.9s}
+@keyframes blink{to{opacity:.35;filter:brightness(.7)}}
+.eyebrow{position:relative;z-index:1;font:700 13px Arial,sans-serif;letter-spacing:5px;color:#d6eaff;text-transform:uppercase}
+.card h2{position:relative;z-index:1;font-size:clamp(2.6rem,8vw,5.2rem);line-height:1.05;margin:12px 0;color:#ffe4a0;text-shadow:0 3px 0 #8c411c,0 0 22px #ffb52e}
+.card h2 span{display:block;color:#fff;font-style:italic;font-size:.7em}
+.name{position:relative;z-index:1;margin:28px auto 12px;padding:12px 20px;max-width:650px;border-top:1px solid #eacb83;border-bottom:1px solid #eacb83;color:#ffe6a6;font-size:clamp(1.7rem,5vw,3rem);font-style:italic;overflow-wrap:anywhere}
+.message{position:relative;z-index:1;max-width:650px;min-height:76px;margin:0 auto;color:#fff;font:clamp(1rem,2.8vw,1.25rem)/1.55 Arial,sans-serif;white-space:pre-wrap;overflow-wrap:anywhere}
+.footer{position:relative;z-index:1;margin-top:25px;color:#ffe1a0;font:italic 1.1rem Georgia,serif}
+.snowman{position:absolute;bottom:15px;right:18%;font-size:clamp(3rem,8vw,5rem);animation:bob 2s ease-in-out infinite alternate}
+@keyframes bob{to{transform:translateY(-8px)}}
+.panel{margin:22px auto 0;padding:22px;border:1px solid #ffffff35;border-radius:18px;background:#08172dcc;box-shadow:0 12px 35px #0005;font-family:Arial,sans-serif}
+.panel h3{margin:0 0 16px;color:#ffe1a0;font-size:1.2rem}
+label{display:block;margin:12px 0 7px;color:#e8f0ff;font-size:.92rem}
+input,textarea{width:100%;padding:13px 14px;border:1px solid #b8c9e566;border-radius:10px;background:#f7f9ff;color:#17243c;font:16px Arial,sans-serif;outline:none}
+input:focus,textarea:focus{border-color:#ffd778;box-shadow:0 0 0 3px #ffd77833}
+textarea{min-height:100px;resize:vertical}
+.actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:15px}
+button{border:0;border-radius:999px;padding:12px 18px;background:linear-gradient(135deg,#ffdc85,#e9a83e);color:#38220b;font-weight:700;font-size:14px;cursor:pointer}
+button.secondary{background:#203b60;color:#fff;border:1px solid #ffffff38}
+.hint{color:#aebed6;font-size:12px;line-height:1.5;margin:12px 0 0}
+@media(max-width:560px){.wrap{margin-top:16px}.card{min-height:500px;padding:25px 14px}.tree.left{left:-30px}.tree.right{right:-30px}.snowman{right:13%}.panel{padding:17px}}
+@media print{body{background:#fff}.panel,.subtitle,.snow{display:none}.wrap{width:100%;margin:0}.card{box-shadow:none;min-height:95vh;print-color-adjust:exact;-webkit-print-color-adjust:exact}}
+</style>
+</head>
+<body>
+<div class="snow" id="snow"></div>
+<main class="wrap">
+  <h1>✨ Merry Christmas ✨</h1>
+  <p class="subtitle">Create a greeting and share a little Christmas joy</p>
+  <section class="card" aria-label="Christmas greeting card preview">
+    <div class="moon"></div><div class="sleigh">🛷 🦌</div>
+    <div class="lights"><i class="bulb"></i><i class="bulb"></i><i class="bulb"></i><i class="bulb"></i><i class="bulb"></i><i class="bulb"></i><i class="bulb"></i></div>
+    <div class="eyebrow">Warm wishes this holiday season</div>
+    <h2>Merry <span>Christmas</span></h2>
+    <div class="name" id="previewName">Your Name Here</div>
+    <div class="message" id="previewMessage">May your Christmas sparkle with joy, peace and beautiful moments.
+Wishing you and your loved ones a wonderful holiday!</div>
+    <div class="footer">With warm wishes, ❄️</div>
+    <div class="tree left">🎄</div><div class="tree right">🎄</div><div class="snowman">☃️</div>
+  </section>
+  <section class="panel">
+    <h3>Personalize your Christmas card</h3>
+    <label for="nameInput">Your name</label>
+    <input id="nameInput" maxlength="50" placeholder="Type the sender's name">
+    <label for="messageInput">Your message</label>
+    <textarea id="messageInput" maxlength="500" placeholder="Write your Christmas message here..."></textarea>
+    <div class="actions">
+      <button id="updateBtn">Update card</button>
+      <button class="secondary" id="shareBtn">Share message</button>
+      <button class="secondary" id="downloadBtn">Download Card (PNG)</button>
+      <button class="secondary" id="animatedDownloadBtn">Download Animated Card (GIF)</button>
+      <button class="secondary" id="printBtn">Print / Save card</button>
+    </div>
+    <p class="hint">Your name and message appear instantly. Use “Download Animated Card (GIF)” to save a moving card that you can send, “Download Card (PNG)” for a still image, or “Print / Save card” for a PDF.</p>
+  </section>
+</main>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gif.js/0.2.0/gif.js"></script>
+<script>
+const nameInput=document.getElementById('nameInput');
+const messageInput=document.getElementById('messageInput');
+const previewName=document.getElementById('previewName');
+const previewMessage=document.getElementById('previewMessage');
+function update(){previewName.textContent=nameInput.value.trim()||'Your Name Here';previewMessage.textContent=messageInput.value.trim()||'May your Christmas sparkle with joy, peace and beautiful moments.\\nWishing you and your loved ones a wonderful holiday!';}
+const params=new URLSearchParams(location.search);
+if(params.has('name')) nameInput.value=params.get('name');
+if(params.has('message')) messageInput.value=params.get('message');
+update();
+nameInput.addEventListener('input',update);messageInput.addEventListener('input',update);
+document.getElementById('updateBtn').addEventListener('click',update);
+document.getElementById('printBtn').addEventListener('click',()=>window.print());
+document.getElementById('downloadBtn').addEventListener('click',async()=>{
+ const button=document.getElementById('downloadBtn');
+ button.disabled=true; button.textContent='Preparing card...';
+ try{
+  if(!window.html2canvas) throw new Error('Image library did not load');
+  const card=document.querySelector('.card');
+  const canvas=await html2canvas(card,{backgroundColor:null,scale:2,useCORS:true,logging:false});
+  const link=document.createElement('a');
+  const safeName=(nameInput.value.trim()||'Christmas-Card').replace(/[^a-z0-9-_]/gi,'_');
+  link.download=safeName+'-Christmas-Card.png';
+  link.href=canvas.toDataURL('image/png');
+  link.click();
+ }catch(error){alert('Download could not start. Please check your internet connection and try again, or use Print / Save card.');}
+ finally{button.disabled=false;button.textContent='Download Card (PNG)';}
+});
+document.getElementById('animatedDownloadBtn').addEventListener('click',async()=>{
+ const button=document.getElementById('animatedDownloadBtn');
+ const originalText=button.textContent;
+ button.disabled=true; button.textContent='Creating animation...';
+ try{
+  if(!window.html2canvas || !window.GIF) throw new Error('Animation libraries did not load');
+  const card=document.querySelector('.card');
+  const gif=new GIF({workers:2,quality:10,workerScript:'https://cdnjs.cloudflare.com/ajax/libs/gif.js/0.2.0/gif.worker.js'});
+  // Capture successive moments so the lights, sleigh, trees and snowman remain animated.
+  for(let frame=0;frame<14;frame++){
+   const canvas=await html2canvas(card,{backgroundColor:null,scale:1.5,useCORS:true,logging:false});
+   gif.addFrame(canvas,{copy:true,delay:180});
+   button.textContent='Creating animation... '+Math.round((frame+1)/14*100)+'%';
+   await new Promise(resolve=>setTimeout(resolve,180));
+  }
+  const blob=await new Promise((resolve,reject)=>{
+   gif.on('finished',resolve);
+   gif.on('abort',()=>reject(new Error('GIF creation was cancelled')));
+   gif.render();
+  });
+  const url=URL.createObjectURL(blob);
+  const link=document.createElement('a');
+  const safeName=(nameInput.value.trim()||'Christmas-Card').replace(/[^a-z0-9-_]/gi,'_');
+  link.download=safeName+'-Animated-Christmas-Card.gif';
+  link.href=url;
+  document.body.appendChild(link);link.click();link.remove();
+  setTimeout(()=>URL.revokeObjectURL(url),60000);
+ }catch(error){
+  alert('Animated download could not be created. Please check your internet connection and try again. You can still use Download Card (PNG).');
+ }finally{button.disabled=false;button.textContent=originalText;}
+});
+
+document.getElementById('shareBtn').addEventListener('click',async()=>{
+ const url=new URL(location.href);
+ url.search='';
+ url.searchParams.set('name',nameInput.value.trim()||'Your Name Here');
+ url.searchParams.set('message',messageInput.value.trim()||'Wishing you joy, peace and beautiful moments this Christmas!');
+ try{if(navigator.share){await navigator.share({title:'My Christmas Card',text:'Open my personalized Christmas card:',url:url.href});}else if(navigator.clipboard){await navigator.clipboard.writeText(url.href);alert('Your personalized card link has been copied. Share it with anyone!');}else{prompt('Copy your personalized card link:',url.href);}}catch(e){}
+});
+const cardSnow=document.createElement('div');
+cardSnow.setAttribute('aria-hidden','true');
+cardSnow.style.cssText='position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:0';
+document.querySelector('.card').appendChild(cardSnow);
+for(let i=0;i<30;i++){const f=document.createElement('span');f.className='card-flake';f.textContent='❄';f.style.left=Math.random()*100+'%';f.style.fontSize=(8+Math.random()*12)+'px';f.style.animationDuration=(4+Math.random()*5)+'s';f.style.animationDelay=(-Math.random()*8)+'s';cardSnow.appendChild(f);}
+const snow=document.getElementById('snow');
+for(let i=0;i<65;i++){const f=document.createElement('span');f.className='flake';f.textContent=Math.random()>.5?'❄':'•';f.style.left=Math.random()*100+'%';f.style.fontSize=(8+Math.random()*15)+'px';f.style.animationDuration=(7+Math.random()*13)+'s';f.style.animationDelay=(-Math.random()*18)+'s';snow.appendChild(f);}
+</script>
+</body>
+</html>
